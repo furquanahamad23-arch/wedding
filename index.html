@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Parisienne&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{
+font-family:'Cormorant Garamond',serif;
+background:#e0d9cb;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+}
+#invitation{
+background:#F9F6EE;
+padding:50px 25px;
+max-width:600px;
+width:95%;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+border:2px double #B76E79;
+}
+.name{font-family:'Parisienne',cursive;font-size:42px;color:#003366;margin:10px 0}
+.with{font-family:'Parisienne',cursive;font-size:30px;color:#B76E79;margin:10px 0}
+button{
+padding:12px 22px;
+border:none;
+background:#003366;
+color:#fff;
+border-radius:25px;
+cursor:pointer;
+margin-top:15px;
+}
+#adminBox{display:none;text-align:center;margin-top:20px}
+input{padding:10px;border:1px solid #ccc;border-radius:6px;width:80%}
+</style>
+</head>
+
+<body>
+
+<div>
+<div id="invitation">
+
+<p style="font-family:'Noto Naskh Arabic';font-size:28px;color:#003366">
+بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+</p>
+
+<p>With great pleasure, Yusuf Chishti & Family invite</p>
+<h2 id="guest">Guest Name</h2>
+<p>to the Nikah ceremony of</p>
+
+<p class="name">Anas Ahmed</p>
+<p>S/o Azad Ahmed & Yasmeen Parveen</p>
+<p>Grand s/o Late Mohd. Ishaque</p>
+
+<p class="with">with</p>
+
+<p class="name">Aiman Jamal Chishti</p>
+<p>D/o Yusuf Chishti & Nesa Chishti</p>
+<p>Grand d/o Late Yunus Chishti</p>
+<p>G. Grand d/o Mohd Fawooq Chishti</p>
+
+<h3>Nikah Ceremony</h3>
+<p><b>Thursday, 26 March 2026</b></p>
+<p>Nikah: 7:00 PM</p>
+
+<p><b>Saifed Baradari</b><br>
+Qaiserbagh, Lucknow, Uttar Pradesh</p>
+
+<p style="margin-top:30px">
+Blessings & Warm Wishes<br>
+<b>Chishti Family</b>
+</p>
+
+<p style="margin-top:15px">
+RSVP:<br>
+Yusuf Chishti – 95548 55032<br>
+Syed Nesar Ahmed<br>
+Afnan Chishti
+</p>
+
+</div>
+
+<div id="adminBox">
+<input id="nameInput" placeholder="Guest Name">
+<br>
+<button onclick="generate()">Download PDF</button>
+</div>
+
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+if(urlParams.get("admin")==="true"){
+document.getElementById("adminBox").style.display="block";
+}
+
+function generate(){
+const name=document.getElementById("nameInput").value;
+if(!name){alert("Enter name");return;}
+document.getElementById("guest").innerText=name;
+
+html2canvas(document.getElementById("invitation"),{scale:3}).then(canvas=>{
+const img=canvas.toDataURL("image/jpeg",1);
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF('p','px',[canvas.width,canvas.height]);
+pdf.addImage(img,'JPEG',0,0,canvas.width,canvas.height);
+pdf.save("Wedding Invitation - "+name+".pdf");
+});
+}
+</script>
+
+</body>
+</html>
